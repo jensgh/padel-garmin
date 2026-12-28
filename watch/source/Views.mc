@@ -149,8 +149,7 @@ class MatchView extends WatchUi.View {
         dc.drawArc(w / 2, h / 2, w * 485 / 1000, Graphics.ARC_COUNTER_CLOCKWISE, t == 1 ? 15 : 195, t == 1 ? 165 : 345);
 
         var serving = m.winner == -1 && m.server() == t;
-        var name = serving ? app().playerName(t, m.serverPlayer()) : "";
-        if (name.length() == 0) { name = app().teamName(t); }
+        var name = serving ? app().playerName(t, m.serverPlayer()) : app().teamName(t);
         var half = dc.getTextWidthInPixels(name, Graphics.FONT_XTINY) / 2;
         dc.setColor(serving ? 0xD4E157 : Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
         text(dc, w / 2, nameY, Graphics.FONT_XTINY, name);
