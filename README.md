@@ -65,4 +65,7 @@ Use `venu441mm` for the 41 mm watch.
 ## Contributing
 Changes go through pull requests. Each one needs an approving review before it can be merged into `main`.
 
+## License
+[MIT](LICENSE). The Garmin Connect IQ SDKs used to build the apps are not included here and have their own license terms.
+
 This is a personal project, not affiliated with Garmin.
