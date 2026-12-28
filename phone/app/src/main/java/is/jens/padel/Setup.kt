@@ -19,7 +19,10 @@ data class Setup(
     val need: Int = 2,
 ) {
     fun team(t: Int) = names[t].ifBlank { "Team ${t + 1}" }
+    /** The name as entered; may be blank. */
     fun player(t: Int, i: Int) = names[2 + t * 2 + i]
+    /** The name to show: "Player 1" or "Player 2" when none was entered. */
+    fun playerName(t: Int, i: Int) = player(t, i).ifBlank { "Player ${i + 1}" }
 
     fun save(p: SharedPreferences) = p.edit().apply {
         names.forEachIndexed { i, n -> putString("name$i", n) }

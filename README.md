@@ -4,9 +4,9 @@ Keep score on a Garmin Venu 4 and show it on an Android phone, large enough to r
 
 ![Scoreboard on the phone](docs/phone-score.png)
 
-| Watch | Winner |
-|---|---|
-| ![Score on the watch](docs/watch-score.png) | ![Trophy on the watch](docs/watch-winner.png) |
+| First serve | Score | Winner |
+|---|---|---|
+| ![Choosing the first server on the watch](docs/watch-start.png) | ![Score on the watch](docs/watch-score.png) | ![Trophy on the watch](docs/watch-winner.png) |
 
 | Match setup | Winner on the phone |
 |---|---|
@@ -16,7 +16,7 @@ Keep score on a Garmin Venu 4 and show it on an Android phone, large enough to r
 - One tap per point on the watch, with undo.
 - Tracks which player serves, including in tie-breaks.
 - 1 set or best of 3, tie-break at 6-6. Golden point at the third deuce, at the first deuce, or always advantage.
-- Team names, player names and team colours, set up on the phone.
+- Team names, player names and team colours, set up on the phone. Without names, it shows Team 1 and Team 2, with Player 1 and Player 2 in each.
 - Records the match as a padel activity on the watch.
 - The watch keeps the score. Every update carries the whole match, so the phone catches up after a lost connection.
 
@@ -29,6 +29,12 @@ Keep score on a Garmin Venu 4 and show it on an Android phone, large enough to r
 | Upper button | Menu: undo, swap server, save or discard |
 
 On the phone, tap the scoreboard to show its buttons.
+
+## Starting a match
+- **From the phone:** fill in the match setup, tap **Start new match**, and open Padel Score on the watch.
+- **From the watch:** choose who serves first. It uses the names and rules last sent from the phone.
+
+If the wrong partner is shown as serving, choose **Swap server** in the watch menu.
 
 ## Build
 You need JDK 21, the Android SDK, and the [Connect IQ SDK](https://developer.garmin.com/connect-iq/sdk/) with the Venu 4 device files.

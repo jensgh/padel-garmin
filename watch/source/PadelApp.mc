@@ -40,12 +40,7 @@ class PadelApp extends Application.AppBase {
         }
         for (var t = 0; t < 2; t++) {
             for (var i = 0; i < 2; i++) {
-                var n = playerName(t, i);
-                if (n.length() > 0) {
-                    menu.addItem(new WatchUi.MenuItem(n, teamName(t), t * 2 + i, null));
-                } else if (i == 0) {
-                    menu.addItem(new WatchUi.MenuItem(teamName(t), "New match", t * 2, null));
-                }
+                menu.addItem(new WatchUi.MenuItem(playerName(t, i), teamName(t), t * 2 + i, null));
             }
         }
         return menu;
@@ -73,7 +68,10 @@ class PadelApp extends Application.AppBase {
         return s.length() > 0 ? s : "Team " + (t + 1);
     }
 
-    function playerName(t as Number, i as Number) as String { return nameAt(2 + t * 2 + i); }
+    function playerName(t as Number, i as Number) as String {
+        var s = nameAt(2 + t * 2 + i);
+        return s.length() > 0 ? s : "Player " + (i + 1);
+    }
 
     function swapServer() as Void {
         if (match == null) { return; }

@@ -105,7 +105,7 @@ private fun TeamCard(m: Match, t: Int, left: Boolean, setup: Setup, modifier: Mo
             val games = @Composable { BigText("${m.games[t]}", "0", Color.White, Modifier.fillMaxHeight().width(70.dp)) }
             if (!left) games()
             Column(Modifier.weight(1f), Arrangement.spacedBy(6.dp), if (left) Alignment.Start else Alignment.End) {
-                val name = if (serving) setup.player(t, m.serverPlayer).ifBlank { setup.team(t) } else setup.team(t)
+                val name = if (serving) setup.playerName(t, m.serverPlayer) else setup.team(t)
                 Row(Modifier.clip(CircleShape).background(if (serving) Ball else Color.Transparent).padding(horizontal = if (serving) 16.dp else 0.dp, vertical = 2.dp),
                     Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
                     if (serving) Box(Modifier.size(16.dp).background(Ink, CircleShape))

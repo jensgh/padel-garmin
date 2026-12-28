@@ -58,7 +58,7 @@ fun SetupScreen(
             val unused = recent.filter { it !in s.names }
             val empty = (2..5).firstOrNull { s.names[it].isBlank() }
             if (unused.isNotEmpty() && empty != null) Options("Recent players", unused, -1) { name(empty, unused[it]) }
-            Options("Serves first", List(4) { i -> s.player(i / 2, i % 2).ifBlank { "${s.team(i / 2)} ${i % 2 + 1}" } }, s.server) { s = s.copy(server = it) }
+            Options("Serves first", List(4) { i -> s.player(i / 2, i % 2).ifBlank { "${s.team(i / 2)}: ${s.playerName(i / 2, i % 2)}" } }, s.server) { s = s.copy(server = it) }
             Options("Match", listOf("1 set", "Best of 3"), s.need - 1) { s = s.copy(need = it + 1) }
             val rules = listOf(3, 1, 0)
             Options("Deuce", listOf("Golden at 3rd deuce", "Golden at 1st deuce", "Always advantage"), rules.indexOf(s.golden)) { s = s.copy(golden = rules[it]) }
