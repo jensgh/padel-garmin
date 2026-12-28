@@ -1,0 +1,13 @@
+watch/bin/
+watch/gen/
+phone/.gradle/
+phone/build/
+phone/app/build/
+phone/local.properties
+phone/.kotlin/
+*.der
+*.pem
+dist/
+*.jks
+*.keystore
+.env*
